@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysdig-mcp"
+version = "0.1.0"
+description = "Token-efficient, zero-dependency Model Context Protocol (MCP) server for Sysdig Secure & Sysdig Monitor REST API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yashkumar Navadiya"}]
+keywords = ["sysdig", "falco", "mcp", "security", "kubernetes", "prometheus"]
+dependencies = []
+
+[project.scripts]
+sysdig-mcp = "sysdig_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
