@@ -13,50 +13,86 @@ from typing import Any
 logger = logging.getLogger("sysdig_mcp")
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("sysdig_status", "Check Sysdig API connectivity and user identity", {}),
-    _tool(
-        "sysdig_secure",
-        "Sysdig Secure ops: list_events, get_event, list_policies, list_rules, list_vulnerabilities, list_posture_zones, list_compliance_controls",
-        {
-            "action": {
-                "type": "string",
-                "enum": [
-                    "list_events",
-                    "get_event",
-                    "list_policies",
-                    "list_rules",
-                    "list_vulnerabilities",
-                    "list_posture_zones",
-                    "list_compliance_controls",
-                ],
+    {
+        "name": "sysdig_status",
+        "description": "Check Sysdig API connectivity and user identity",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "sysdig_secure",
+        "description": "Sysdig Secure ops: list_events, get_event, list_policies, list_rules, list_vulnerabilities, list_posture_zones, list_compliance_controls",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "list_events",
+                        "get_event",
+                        "list_policies",
+                        "list_rules",
+                        "list_vulnerabilities",
+                        "list_posture_zones",
+                        "list_compliance_controls"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
             },
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "sysdig_monitor",
-        "Sysdig Monitor ops: query_promql, list_alerts, list_dashboards, list_agents",
-        {
-            "action": {"type": "string", "enum": ["query_promql", "list_alerts", "list_dashboards", "list_agents"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "sysdig_batch",
-        "Execute multiple sysdig_secure or sysdig_monitor steps in one MCP call",
-        {"steps": {"type": "array", "items": {"type": "object"}}},
-        ["steps"],
-    ),
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "sysdig_monitor",
+        "description": "Sysdig Monitor ops: query_promql, list_alerts, list_dashboards, list_agents",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "query_promql",
+                        "list_alerts",
+                        "list_dashboards",
+                        "list_agents"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "sysdig_batch",
+        "description": "Execute multiple sysdig_secure or sysdig_monitor steps in one MCP call",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            },
+            "required": [
+                "steps"
+            ]
+        }
+    }
 ]
 
 

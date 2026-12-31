@@ -15,7 +15,27 @@
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "SYSDIG_API_TOKEN",
+          "description": "Configuration value for SYSDIG_API_TOKEN",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "SYSDIG_API_URL",
+          "description": "Configuration value for SYSDIG_API_URL",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SYSDIG_VERIFY_SSL",
+          "description": "Configuration value for SYSDIG_VERIFY_SSL",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
     }
   ]
 }
