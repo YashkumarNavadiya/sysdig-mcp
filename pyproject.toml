@@ -16,5 +16,10 @@ dependencies = []
 [project.scripts]
 sysdig-mcp = "sysdig_mcp.server:main"
 
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/sysdig-mcp"
+Repository = "https://github.com/YashkumarNavadiya/sysdig-mcp"
+Issues = "https://github.com/YashkumarNavadiya/sysdig-mcp/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
