@@ -1,5 +1,7 @@
 # sysdig-mcp
 
+[![Sysdig MCP server](https://mcprush.com/badge/sysdig-mcp/card.svg)](https://mcprush.com/to/sysdig-mcp?ref=badge)
+
 [![CI](https://github.com/YashkumarNavadiya/sysdig-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/YashkumarNavadiya/sysdig-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
