@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sysdig-mcp"
-version = \"0.2.0\"
+version = "0.2.0"
 description = "Token-efficient, zero-dependency Model Context Protocol (MCP) server for Sysdig Secure & Sysdig Monitor REST API"
 readme = "README.md"
 requires-python = ">=3.10"
